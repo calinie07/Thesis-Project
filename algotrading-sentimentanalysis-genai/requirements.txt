@@ -1,0 +1,12 @@
+alpaca_trade_api
+transformers
+einops
+accelerate
+langchain
+bitsandbytes
+sentencepiece
+openai
+backtrader
+yfinance
+pandas
+pyfolio
