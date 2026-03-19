@@ -6,6 +6,10 @@ langchain
 bitsandbytes
 sentencepiece
 openai
+fastapi
+uvicorn[standard]
+streamlit
+requests
 backtrader
 yfinance
 pandas
