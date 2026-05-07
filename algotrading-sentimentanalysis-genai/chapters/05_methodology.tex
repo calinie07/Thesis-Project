@@ -1,0 +1,71 @@
+\chapter{Methodology}
+
+\section{Overview}
+The methodology consists of four stages: data acquisition, sentiment scoring, signal generation, and event-driven evaluation. The central design principle is causal consistency: no component is allowed to use information timestamped after the decision point.
+
+\section{Data Acquisition and Normalization}
+News data is collected through an Alpaca client wrapper. Articles are normalized to a common schema containing publication timestamp, title, and summary. Timestamp normalization converts inputs into a consistent datetime format to avoid ordering errors.
+
+Daily market data for backtesting is retrieved as OHLC bars. Only open and close prices are required by the current engine because signals are generated after close and executed at next open. Bars are sorted by date and deduplicated.
+
+\section{Article-Level Sentiment Scoring}
+Each article is passed through a sentiment model returning:
+\begin{itemize}
+    \item sentiment label (positive, neutral, negative),
+    \item sentiment score in [-1, 1],
+    \item confidence, relevance, and impact scores in [0, 1].
+\end{itemize}
+The implementation supports a primary model and a fallback model to improve robustness under rate limits and service failures.
+
+\section{Window Aggregation}
+Let article \(i\) have sentiment score \(s_i\), confidence \(c_i\), relevance \(r_i\), and impact \(m_i\). Define:
+\[
+w_i = c_i \cdot r_i \cdot m_i
+\]
+\[
+S_t = \frac{\sum_i w_i s_i}{\sum_i w_i}
+\]
+where \(S_t \in [-1, 1]\) is the sentiment index for the decision window ending at time \(t\). The index is mapped to class probabilities via a calibrated softmax transformation:
+\[
+P(\text{BUY}), P(\text{SELL}), P(\text{HOLD})
+\]
+The action is selected by argmax.
+
+\section{Event-Driven Simulation}
+For each trading day \(d_t\):
+\begin{enumerate}
+    \item Build historical context using bars up to \(d_t\).
+    \item Select news with \(published\_at \leq d_t\text{ close}\).
+    \item Generate signal \(a_t\).
+    \item Rebalance portfolio at \(d_{t+1}\) open toward target weight.
+    \item Deduct transaction costs and update cash/shares.
+    \item Mark-to-market at \(d_{t+1}\) close.
+\end{enumerate}
+
+\section{Portfolio and Cost Model}
+The portfolio state includes cash, shares, average entry cost, and equity. Transaction costs include proportional basis-point fees and optional fixed per-trade cost:
+\[
+\text{cost} = |notional| \cdot \frac{bps}{10000} + fixed
+\]
+
+The default mapping in long-only mode is:
+\begin{itemize}
+    \item BUY \(\rightarrow\) 100\% long target weight,
+    \item HOLD \(\rightarrow\) 0\% (flat),
+    \item SELL \(\rightarrow\) 0\% (flat).
+\end{itemize}
+With shorting enabled, SELL maps to -100\% target weight.
+
+\section{Metrics and Diagnostic Outputs}
+The framework computes:
+\begin{itemize}
+    \item cumulative return,
+    \item annualized return,
+    \item Sharpe ratio,
+    \item maximum drawdown,
+    \item win rate.
+\end{itemize}
+It also computes average forward close-to-close returns by signal class for 1, 5, and 10 trading-day horizons. All intermediate logs (signals, trades, positions, equity) are persisted as CSV for auditability.
+
+\section{Benchmark Methodology}
+The same engine and cost assumptions are applied to benchmark policies where applicable. This ensures fair comparison and isolates policy quality rather than simulation differences.

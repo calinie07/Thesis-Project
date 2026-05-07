@@ -1,0 +1,27 @@
+\chapter{Related Work}
+
+\section{Media Tone and Market Returns}
+Early empirical studies demonstrated that media tone can correlate with short-term market behavior. Tetlock's work on media pessimism showed that language content may predict market movements and trading volume under certain conditions. Subsequent literature expanded this perspective by incorporating large-scale news corpora and more granular asset-level analysis.
+
+\section{Event Studies and News Impact}
+Event-study research evaluates abnormal returns around news releases such as earnings, mergers, lawsuits, and guidance updates. A recurring finding is that not all news has equal impact; novelty, credibility, and dissemination speed matter. These findings support weighted sentiment aggregation instead of uniform article averaging.
+
+\section{NLP for Financial Text}
+The transition from lexicon methods to deep learning significantly improved representation quality for domain text. Transformer architectures and domain-specific fine-tuning have become standard for financial sentiment tasks. However, practical applications still face trade-offs among accuracy, latency, and cost. Hybrid architectures that combine a high-quality primary model with a local fallback are common in production systems.
+
+\section{Backtesting Pitfalls in the Literature}
+A major weakness in many strategy papers is optimistic evaluation due to weak simulation assumptions. Common issues include:
+\begin{itemize}
+    \item using close-to-close returns with same-day signals that implicitly assume instant execution,
+    \item leaking future data through incorrectly aligned feature windows,
+    \item omitting transaction costs,
+    \item overfitting thresholds without robust out-of-sample testing.
+\end{itemize}
+
+Recent methodological papers emphasize event-driven simulation and strict data availability controls. The framework developed in this thesis follows that direction by enforcing signal generation at day-end and execution at next open.
+
+\section{Benchmarking Standards}
+There is broad agreement that strategy claims are meaningful only when benchmarked against strong alternatives. Buy-and-hold remains the minimal baseline, while randomized policies help estimate chance-level outcomes under identical cost assumptions. For single-asset recommendation systems, including always-buy and always-hold controls helps isolate value added by signal timing rather than market drift.
+
+\section{Positioning of This Thesis}
+Compared to prior work, this thesis emphasizes implementation transparency and reproducibility in an educational but realistic setting. The contribution is not a novel language model, but a robust pipeline that links sentiment extraction, recommendation policy, event-driven simulation, and explainable reporting. This positioning aligns with applied research goals in bachelor-level engineering projects while preserving methodological rigor.

@@ -1,0 +1,39 @@
+\chapter{Results}
+
+\section{Overview}
+This chapter summarizes experimental outputs from the implemented system. Results are interpreted in relation to benchmark performance and operational diagnostics rather than raw return alone.
+
+\section{Primary Quantitative Outcomes}
+The framework produces a metrics table with cumulative return, annualized return, Sharpe ratio, maximum drawdown, and win rate for each strategy. In multiple test runs, benchmark policies generated non-zero behavior while the news strategy occasionally produced near-zero portfolio change in long-only mode. This was traced to signal composition rather than engine malfunction.
+
+\section{Interpreting Zero-Return Runs}
+An important observed case is when the strategy emits mostly SELL signals while shorting is disabled. Under long-only mapping, SELL means transition to flat exposure, not short exposure. If BUY signals are absent or rare, no position is opened and performance metrics become approximately zero. The system now reports this explicitly through summary cards and no-trade warnings in the interface.
+
+\section{Benchmark Comparison}
+Baseline results typically show:
+\begin{itemize}
+    \item always-buy tracks market direction with cost-adjusted drag,
+    \item always-hold remains near zero by design,
+    \item random signal reflects negative drift after costs in many windows,
+    \item SPY buy-and-hold provides market context for opportunity cost.
+\end{itemize}
+
+These baselines confirm that the simulation pipeline reacts correctly to distinct policies.
+
+\section{Signal Diagnostics}
+Signal logs provide daily action labels and available-news counts at each decision point. Trade logs provide execution price, quantity, cost, and post-trade state. In practice, signal distribution proved highly informative for debugging recommendation behavior. A skew toward one action class can dominate performance regardless of model confidence.
+
+\section{Future Return by Signal Class}
+Average future returns after BUY, HOLD, and SELL events offer directional evidence independent of position sizing. If BUY events do not show higher forward returns than HOLD, recommendation edge is weak. If SELL events are associated with negative forward returns while shorting is disabled, the policy may still carry informational value but fail to monetize it under current constraints.
+
+\section{Visual Analysis}
+Three chart types support interpretation:
+\begin{itemize}
+    \item equity curve comparison,
+    \item drawdown chart,
+    \item signal distribution chart.
+\end{itemize}
+Together they reveal whether gains are steady or concentrated, whether risk is tolerable, and whether action frequency is realistic.
+
+\section{Summary of Findings}
+The main empirical conclusion is that implementation correctness and temporal realism are achieved, but economic performance remains sensitive to policy mapping, sample period, and signal balance. The framework therefore serves both as an evaluation tool and as a diagnostic instrument for refining recommendation logic.

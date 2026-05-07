@@ -1,0 +1,43 @@
+\chapter{Discussion}
+
+\section{Interpretation of Results}
+The experiments indicate that a technically correct pipeline does not guarantee immediate alpha. This is an expected and valuable outcome in applied finance research. The system demonstrates how recommendation quality, market regime, and implementation constraints jointly determine realized performance.
+
+\section{Methodological Strengths}
+Several strengths support the validity of this work:
+\begin{itemize}
+    \item strict timestamp-aware data filtering,
+    \item delayed execution to next market open,
+    \item explicit transaction cost modeling,
+    \item benchmark-based interpretation,
+    \item transparent logs for every decision and state transition.
+\end{itemize}
+These properties reduce optimistic bias and improve reproducibility.
+
+\section{Observed Failure Modes}
+The project identified concrete failure modes:
+\begin{enumerate}
+    \item \textbf{Action imbalance}: recommendation outputs dominated by SELL or HOLD reduce trade opportunity.
+    \item \textbf{Policy mismatch}: informative SELL signals cannot generate profit in long-only mode.
+    \item \textbf{Small sample windows}: smoke tests are useful for debugging but noisy for statistical claims.
+    \item \textbf{Model confidence calibration}: confidence scores may not align with realized predictive utility.
+\end{enumerate}
+
+\section{Practical Lessons}
+From an engineering perspective, robust diagnostics are as important as core models. During development, the addition of readable FE summaries and empty-file handling significantly improved analysis speed. The process also highlighted the importance of explicit environment management and script ergonomics for reproducible experimentation.
+
+\section{Threats to Validity}
+\subsection*{Internal Validity}
+Potential leakage through incorrect timestamp parsing is mitigated but remains a risk if upstream data quality changes. Execution at opening price ignores queue priority and spread dynamics beyond bps-level fees.
+
+\subsection*{External Validity}
+Single-ticker experiments may not generalize to diversified portfolios. Performance can vary across sectors, volatility regimes, and macro environments.
+
+\subsection*{Construct Validity}
+Sentiment score, confidence, relevance, and impact are proxies for market significance, not direct causal factors. The chosen aggregation formula is reasonable but not unique.
+
+\section{Ethical and Practical Considerations}
+Automated recommendations can influence user behavior. Even educational systems should communicate uncertainty, avoid overpromising profitability, and display risk metrics prominently. From a data perspective, API usage policies and cost constraints affect deployment feasibility.
+
+\section{Implications for Thesis Scope}
+For a bachelor thesis, this work demonstrates strong applied research practice: problem framing, system design, realistic evaluation, and reflective analysis. The next step is less about adding complexity and more about deeper validation on larger, cleaner datasets.

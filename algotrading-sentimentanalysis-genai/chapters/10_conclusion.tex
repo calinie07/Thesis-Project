@@ -1,0 +1,11 @@
+\chapter{Conclusion}
+
+This thesis set out to design and evaluate a news-driven stock recommendation system with realistic historical simulation. The final implementation integrates financial news ingestion, article-level sentiment scoring, weighted signal aggregation, event-driven portfolio simulation, benchmark comparison, and interactive reporting.
+
+The core methodological objective, avoiding look-ahead bias, was achieved through strict timing rules: signal formation at day-close and trade execution at next-day open. This timing discipline, combined with transaction-cost modeling, produced a more defensible and deployment-relevant evaluation framework than naive close-to-close simulations.
+
+Results demonstrate that the infrastructure is operationally sound and analytically useful. Even when profitability is limited in certain windows, the framework provides clear diagnostics explaining behavior, including signal imbalance, trade frequency, and policy constraints. This transparency is a major practical contribution because it enables iterative improvement based on evidence rather than assumptions.
+
+From a research perspective, the project confirms that sentiment-driven recommendation quality depends on both model output and decision policy mapping. Informational signals can fail to produce returns if exposure rules are misaligned with signal distribution. Therefore, strategy engineering and evaluation protocol are inseparable in applied algorithmic trading research.
+
+In summary, this thesis contributes a complete and reproducible blueprint for sentiment-based recommendation evaluation. The system can be extended to additional assets, richer feature sets, and stronger validation methodologies, making it a useful foundation for future academic and practical work.

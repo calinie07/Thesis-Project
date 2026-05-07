@@ -1,0 +1,70 @@
+\chapter{System Design and Implementation}
+
+\section{Architectural Overview}
+The implementation follows a service-oriented modular architecture with three layers:
+\begin{enumerate}
+    \item API layer (FastAPI) for sentiment-related endpoints,
+    \item backtesting layer for simulation and evaluation,
+    \item visualization layer (Streamlit) for monitoring and interpretation.
+\end{enumerate}
+This separation improves maintainability and allows each layer to evolve independently.
+
+\section{API Layer}
+The API exposes endpoints for article-level sentiment and aggregate sentiment over configurable windows. Core components include:
+\begin{itemize}
+    \item \texttt{news\_service.py} for Alpaca news retrieval and normalization,
+    \item \texttt{aggregation\_service.py} for weighted sentiment index and class probabilities,
+    \item model adapters for OpenAI and local HuggingFace fallback.
+\end{itemize}
+
+Caching is implemented using SQLite to avoid repeated scoring of the same content and reduce external API cost.
+
+\section{Backtesting Layer}
+The backtesting package includes:
+\begin{itemize}
+    \item \texttt{engine.py}: event-driven simulation core,
+    \item \texttt{metrics.py}: performance and signal-conditional statistics,
+    \item \texttt{benchmarks.py}: baseline strategy execution,
+    \item \texttt{plots.py}: equity and drawdown visualization,
+    \item \texttt{example\_news\_backtest.py}: executable experiment script.
+\end{itemize}
+
+The engine receives a user-defined signal function through a typed context object. This makes integration with alternative recommendation algorithms straightforward.
+
+\section{No-Look-Ahead Controls}
+Three implementation details enforce temporal integrity:
+\begin{enumerate}
+    \item Signal context includes bars only up to current day.
+    \item News slice is explicitly filtered by signal timestamp.
+    \item Order execution is delayed to the next session open.
+\end{enumerate}
+Together, these controls prevent accidental future-data usage.
+
+\section{Frontend Layer}
+The Streamlit UI serves two goals:
+\begin{itemize}
+    \item operational view of live sentiment outputs for selected tickers,
+    \item research view of backtest artifacts (metrics, charts, logs).
+\end{itemize}
+The interface was extended to handle incomplete or empty files gracefully and provide human-readable summary cards.
+
+\section{Data Artifacts and Reproducibility}
+Each experiment writes:
+\begin{itemize}
+    \item \texttt{signal\_log.csv},
+    \item \texttt{trade\_log.csv},
+    \item \texttt{equity\_curve.csv},
+    \item \texttt{metrics.csv},
+    \item \texttt{signal\_future\_returns.csv},
+    \item figure files for equity comparison, drawdown, and signal distribution.
+\end{itemize}
+This artifact-first design enables transparent debugging and reproducible analysis.
+
+\section{Engineering Decisions}
+Key decisions and rationale include:
+\begin{itemize}
+    \item \textbf{Python ecosystem}: fast iteration with mature data and visualization libraries.
+    \item \textbf{Modular package layout}: clear boundaries between scoring, policy, and evaluation.
+    \item \textbf{CSV outputs}: simple and tool-agnostic for thesis reporting.
+    \item \textbf{Fallback model}: resilience under external API constraints.
+\end{itemize}

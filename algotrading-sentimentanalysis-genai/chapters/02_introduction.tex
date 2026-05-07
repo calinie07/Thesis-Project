@@ -1,0 +1,40 @@
+\chapter{Introduction}
+
+\section{Context and Motivation}
+Financial markets process information continuously. Earnings reports, macroeconomic releases, central bank statements, and company-specific news can rapidly influence price expectations. Retail and institutional participants increasingly use algorithmic tools to digest this information and react with lower latency. In this environment, sentiment analysis has emerged as a practical technique to convert unstructured text into quantitative signals.
+
+At the same time, the gap between a prototype and a valid research contribution remains large. A model that appears profitable under naive simulation can fail once realistic assumptions are applied. In particular, timestamp alignment, execution latency, transaction costs, and data leakage controls are often missing or weak. This thesis is motivated by that gap: the goal is not only to build a working recommendation system, but to evaluate it under conditions that approximate real decision constraints.
+
+\section{Problem Statement}
+The central problem addressed in this thesis is the following: can a stock recommendation process based on financial news sentiment generate useful BUY, HOLD, and SELL signals when evaluated with strict no-look-ahead backtesting and realistic trade execution assumptions?
+
+\section{Research Objectives}
+The project is organized around five objectives:
+\begin{enumerate}
+    \item Build a modular sentiment-processing pipeline that ingests historical news and produces article-level sentiment outputs.
+    \item Aggregate article-level outputs into a stable recommendation signal at daily frequency.
+    \item Design an event-driven backtest that enforces causal timing: signal at day t close, trade at day t+1 open.
+    \item Compare strategy behavior against interpretable baselines.
+    \item Provide transparent diagnostics and visualization to support thesis-level analysis.
+\end{enumerate}
+
+\section{Research Questions}
+The thesis evaluates the following questions:
+\begin{itemize}
+    \item RQ1: Does the sentiment signal show directional information in future returns?
+    \item RQ2: How sensitive is strategy performance to execution assumptions and transaction costs?
+    \item RQ3: How does the strategy compare to baseline policies such as buy-and-hold and random signals?
+    \item RQ4: What failure modes emerge when translating sentiment into tradeable actions?
+\end{itemize}
+
+\section{Contributions}
+The main contributions are methodological and practical:
+\begin{itemize}
+    \item A reproducible architecture connecting data ingestion, sentiment analysis, recommendation generation, and simulation.
+    \item A realistic event-driven engine with explicit no-look-ahead guarantees.
+    \item A benchmark suite and diagnostic logs that improve interpretability of performance results.
+    \item A Streamlit interface that exposes both qualitative and quantitative outputs for rapid analysis.
+\end{itemize}
+
+\section{Thesis Structure}
+Chapter 3 presents conceptual and technical background. Chapter 4 reviews related work in financial sentiment and text-driven forecasting. Chapter 5 describes the methodology and formal backtesting assumptions. Chapter 6 documents system architecture and implementation details. Chapter 7 defines the experimental setup and evaluation protocol. Chapter 8 presents results. Chapter 9 discusses findings, limitations, and threats to validity. Chapter 10 concludes, while Chapter 11 outlines future work directions.

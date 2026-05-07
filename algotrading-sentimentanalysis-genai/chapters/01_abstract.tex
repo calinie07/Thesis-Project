@@ -1,0 +1,12 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This thesis presents the design, implementation, and evaluation of a news-driven stock recommendation system that produces BUY, HOLD, and SELL signals from financial news sentiment. The project combines natural language processing, market data integration, and quantitative strategy evaluation in a single end-to-end architecture built with Python. The core motivation is to test whether sentiment extracted from near real-time financial articles contains information that can be translated into a robust trading decision process.
+
+A practical challenge in sentiment-based trading research is evaluation realism. Many studies and hobby implementations unintentionally introduce look-ahead bias by using information not available at decision time. To address this issue, this thesis introduces an event-driven backtesting framework where the signal is generated after market close on day t and executed at market open on day t+1. This choice enforces temporal causality and better approximates an operational deployment setting.
+
+The implemented framework supports portfolio simulation with transaction costs, trade logging, signal logging, and full equity curve generation. It also includes benchmark strategies for comparison, namely SPY buy-and-hold, always-buy, always-hold, and random-signal baselines. Evaluation metrics include cumulative return, annualized return, Sharpe ratio, maximum drawdown, win rate, and average future returns conditioned on signal class.
+
+The experimental results show that realistic timing assumptions significantly affect measured performance and strategy interpretation. In particular, signal quality and execution constraints interact with portfolio rules, such as long-only versus long-short exposure, resulting in materially different outcomes. The system demonstrates the importance of transparent diagnostics: not only whether performance is positive or negative, but also why, including signal distribution, trade frequency, and regime dependence.
+
+Beyond a working prototype, this thesis contributes a reusable and extensible methodological blueprint for future research on text-based financial decision systems. The final discussion highlights limitations, validity threats, and improvement directions such as multi-asset portfolio construction, richer text features, and more rigorous walk-forward validation.

@@ -9,8 +9,10 @@ from alpaca.client import AlpacaNewsFetcher
 
 class NewsService:
     def __init__(self, alpaca_api_key: str | None = None, alpaca_api_secret: str | None = None):
-        self.alpaca_api_key = alpaca_api_key or os.getenv("API_KEY_ALPACA")
-        self.alpaca_api_secret = alpaca_api_secret or os.getenv("API_SECRET_ALPACA")
+        self.alpaca_api_key = alpaca_api_key or os.getenv("API_KEY_ALPACA") or 'PKPL3XHEFLDL2APFHMREFBLULR'
+        self.alpaca_api_secret = alpaca_api_secret or os.getenv("API_SECRET_ALPACA") or '3JK1TFapH9mRn3BVT2rGsnp3XpYiM9KrBU2KTPXw7cmV'
+        print(self.alpaca_api_key, self.alpaca_api_secret)
+        print(os.getenv("API_KEY_ALPACA"), os.getenv("API_SECRET_ALPACA"))
         if not self.alpaca_api_key or not self.alpaca_api_secret:
             raise ValueError(
                 "Missing Alpaca credentials. Set API_KEY_ALPACA and API_SECRET_ALPACA."

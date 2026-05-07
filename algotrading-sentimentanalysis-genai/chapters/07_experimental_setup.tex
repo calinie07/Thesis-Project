@@ -1,0 +1,76 @@
+\chapter{Experimental Setup}
+
+\section{Goal of Experiments}
+The experiments aim to evaluate whether sentiment-derived recommendations provide measurable value relative to baseline policies under realistic assumptions.
+
+\section{Assets and Time Horizon}
+The primary demonstration asset is AAPL, with SPY used as market benchmark. Two evaluation modes are used:
+\begin{itemize}
+    \item \textbf{Smoke-test mode}: short recent horizon for rapid validation.
+    \item \textbf{Full mode}: multi-year horizon for thesis-level analysis.
+\end{itemize}
+
+\section{Signal Timing and Execution Rules}
+The following protocol is fixed:
+\begin{itemize}
+    \item Signal generation at day \(t\) close.
+    \item Trade execution at day \(t+1\) open.
+    \item End-of-day valuation at day \(t+1\) close.
+\end{itemize}
+This rule set is applied consistently to the strategy and comparable benchmarks.
+
+\section{Cost and Portfolio Parameters}
+Default parameters:
+\begin{itemize}
+    \item initial cash: 100,000,
+    \item proportional cost: 10 bps per trade,
+    \item fixed cost: 1 unit per executed rebalance,
+    \item long-only mode by default.
+\end{itemize}
+
+\section{Data Pipeline for Backtest Inputs}
+If a scored news dataset exists, the experiment reuses it. Otherwise, the script fetches historical windows from the sentiment API and builds the dataset automatically. This design enables quick local testing while preserving full-run reproducibility.
+
+\section{Benchmarks}
+Four benchmarks are included:
+\begin{enumerate}
+    \item SPY buy-and-hold,
+    \item always-buy policy,
+    \item always-hold policy,
+    \item random signal policy with fixed seed.
+\end{enumerate}
+
+\section{Evaluation Metrics}
+Primary metrics:
+\begin{itemize}
+    \item cumulative return,
+    \item annualized return,
+    \item Sharpe ratio,
+    \item maximum drawdown,
+    \item win rate.
+\end{itemize}
+
+Secondary diagnostics:
+\begin{itemize}
+    \item signal distribution (BUY/HOLD/SELL counts),
+    \item trade frequency,
+    \item average future returns by signal class and horizon.
+\end{itemize}
+
+\section{Threats to Internal Validity}
+Potential threats include:
+\begin{itemize}
+    \item missing or noisy article metadata,
+    \item model confidence calibration errors,
+    \item short sample windows in smoke tests,
+    \item sensitivity to signal-to-position mapping.
+\end{itemize}
+
+\section{Reproducibility Checklist}
+To reproduce results:
+\begin{enumerate}
+    \item load environment variables for API keys,
+    \item start FastAPI backend,
+    \item run backtest script in virtual environment,
+    \item inspect outputs in Streamlit backtest view.
+\end{enumerate}

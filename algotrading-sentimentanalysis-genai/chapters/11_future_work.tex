@@ -1,0 +1,51 @@
+\chapter{Future Work}
+
+\section{Modeling Improvements}
+Several improvements can increase predictive quality:
+\begin{itemize}
+    \item Fine-tune sentiment models on finance-specific labeled corpora.
+    \item Add entity-level linking to distinguish primary and secondary ticker mentions.
+    \item Incorporate novelty and source credibility features.
+    \item Use temporal decay so recent high-impact news weighs more than older items.
+\end{itemize}
+
+\section{Strategy Enhancements}
+Future versions should test richer policy logic:
+\begin{itemize}
+    \item thresholded confidence gating for trade execution,
+    \item position sizing proportional to conviction,
+    \item risk overlays such as volatility targeting,
+    \item stop-loss and take-profit policies under consistent execution assumptions.
+\end{itemize}
+
+\section{Portfolio Generalization}
+Moving from single-asset to multi-asset allocation would improve external validity. A cross-sectional setup can rank candidate stocks by signal strength and allocate capital under portfolio constraints (sector exposure, max position size, and turnover limits).
+
+\section{Validation and Statistical Rigor}
+To strengthen empirical claims:
+\begin{itemize}
+    \item run walk-forward optimization and rolling out-of-sample tests,
+    \item apply bootstrap confidence intervals for Sharpe and return differences,
+    \item perform sensitivity analysis across cost assumptions and rebalance timings,
+    \item evaluate across multiple market regimes.
+\end{itemize}
+
+\section{Execution Realism}
+Current bps-based costs are a practical approximation. Future work can include:
+\begin{itemize}
+    \item bid-ask spread modeling by volatility and liquidity,
+    \item slippage linked to order size and market impact proxies,
+    \item market calendar handling for holidays and shortened sessions.
+\end{itemize}
+
+\section{System and Product Development}
+Engineering roadmap items include:
+\begin{itemize}
+    \item CLI parameters for experiment orchestration,
+    \item persistent experiment registry with metadata and versioning,
+    \item automated report generation from output artifacts,
+    \item deployment hardening for backend resilience and observability.
+\end{itemize}
+
+\section{Final Outlook}
+News-driven recommendation remains a challenging but promising field. The system built in this thesis establishes a reliable experimental base from which stronger models and more rigorous evaluation can be pursued. With improved data quality, broader validation, and refined risk management, future iterations may deliver more consistent economic value.

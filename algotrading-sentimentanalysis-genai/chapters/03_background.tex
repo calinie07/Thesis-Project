@@ -1,0 +1,41 @@
+\chapter{Background}
+
+\section{Market Efficiency and Information Processing}
+Classical finance theory, especially the efficient market hypothesis, argues that prices reflect available information quickly. In the weak and semi-strong forms, publicly available information should be difficult to exploit consistently after costs. However, in practice, information processing is heterogeneous across participants. Textual news is often noisy, ambiguous, and high-volume, which creates short-lived processing frictions. These frictions motivate the use of algorithmic sentiment extraction as an auxiliary decision input.
+
+\section{Sentiment Analysis in Finance}
+Sentiment analysis in finance differs from generic sentiment tasks. Financial language includes domain-specific polarity and context. For example, ``beat expectations'' and ``guidance cut'' carry strong implications not captured by generic lexicons. Modern approaches use transformer models and fine-tuned classifiers to estimate sentiment intensity, confidence, and relevance. In production settings, fallback models are often required to maintain robustness under API limits and latency constraints.
+
+\section{Signal Construction from News}
+A single article should not directly trigger a trade in most settings due to noise and variable significance. Aggregation across a time window is a common approach. This project uses weighted aggregation where article sentiment scores are combined with confidence, relevance, and impact multipliers. The resulting index is transformed into buy, hold, and sell probabilities, then mapped into a final action.
+
+\section{Backtesting Principles}
+Backtesting is a simulation of historical strategy behavior under defined assumptions. The validity of a backtest depends on:
+\begin{itemize}
+    \item \textbf{Temporal validity}: only information available at decision time may be used.
+    \item \textbf{Execution realism}: orders must be filled at plausible prices and times.
+    \item \textbf{Cost modeling}: commissions, spreads, and slippage should be represented.
+    \item \textbf{Evaluation breadth}: multiple metrics and baselines are needed.
+\end{itemize}
+
+In sentiment-driven strategies, timestamp handling is critical because article publication can happen pre-market, intraday, after-hours, or on non-trading days. The implementation in this thesis standardizes the decision point at market close and executes at next open.
+
+\section{Risk and Performance Metrics}
+Return alone is insufficient for strategy assessment. A complete evaluation includes risk-adjusted and path-dependent measures:
+\begin{itemize}
+    \item Cumulative return for end-to-end growth.
+    \item Annualized return for comparability.
+    \item Sharpe ratio for return per unit volatility.
+    \item Maximum drawdown for downside path risk.
+    \item Win rate for trade outcome profile.
+\end{itemize}
+
+\section{Baselines as Scientific Controls}
+Benchmarks provide context and prevent overclaiming. In this thesis:
+\begin{itemize}
+    \item SPY buy-and-hold approximates broad market exposure.
+    \item Always-buy and always-hold test policy edge versus trivial behavior.
+    \item Random signals test whether apparent edge exceeds chance under the same execution and cost model.
+\end{itemize}
+
+These controls are essential for defensible interpretation of sentiment-based results.
